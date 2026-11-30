@@ -33,5 +33,18 @@
       ]
     }
   },
-  "globalDependencies": [".github/workflows/**"]
+  "globalDependencies": [".github/workflows/**"],
+  "boundaries": {
+    "tags": {
+      "app": {
+        "dependents": { "deny": ["app", "design-system", "tooling"] }
+      },
+      "design-system": {
+        "dependencies": { "allow": ["design-system", "tooling"] }
+      },
+      "tooling": {
+        "dependencies": { "allow": ["tooling"] }
+      }
+    }
+  }
 }

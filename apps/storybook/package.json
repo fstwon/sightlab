@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@sightlab/eslint-config": "workspace:*",
+    "@sightlab/lint-staged-config": "workspace:*",
     "@sightlab/typescript-config": "workspace:*",
     "@storybook/addon-a11y": "^10.6.7",
     "@storybook/addon-docs": "^10.6.7",

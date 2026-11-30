@@ -1,0 +1,13 @@
+{
+  "name": "@sightlab/lint-staged-config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sightlab 루트·앱·패키지의 lint-staged 설정이 함께 쓰는 명령 조합",
+  "type": "module",
+  "files": [
+    "index.js"
+  ],
+  "exports": {
+    ".": "./index.js"
+  }
+}
