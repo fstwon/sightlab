@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from 'next/cache';
 
-import { copyToAssetStorage } from '@/shared/api/asset-storage';
-import { getPublishedProjects, type ProjectSummary } from '@/shared/api/notion';
+import { copyToAssetStorage } from '@/shared/api';
+import { getPublishedProjects, type ProjectSummary } from '@/shared/api';
 
 // 미리보기 이미지를 Blob에 복사한 주소로 바꾼다 (Notion 이미지 주소는 1시간 뒤 만료, D4-5).
 // 복사하지 못하면 미리보기 없이 둔다 (화면은 자리 표시를 그린다).

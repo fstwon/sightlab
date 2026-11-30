@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 
 import { getNoteOgContent } from '@/entities/note';
-import { getNotes } from '@/entities/note/server';
+import { getNotes } from '@/entities/note/index.server';
 import { OG_IMAGE_CONTENT_TYPE, OG_IMAGE_SIZE, renderOgImage } from '@/shared/ui/og-image';
 
 // 노트 링크 미리보기 이미지 (Figma OG-02 / Note). page.tsx의 generateStaticParams로

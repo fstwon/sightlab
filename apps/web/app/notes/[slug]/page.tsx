@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
-import { getNoteDetail, getNoteSlugs } from '@/entities/note/server';
+import { getNoteDetail, getNoteSlugs } from '@/entities/note/index.server';
 import { NoteDetailPage } from '@/pages/note-detail';
-import { OPEN_GRAPH_BASE } from '@/shared/config/site';
+import { OPEN_GRAPH_BASE } from '@/shared/config';
 import { OG_IMAGE_SIZE } from '@/shared/ui/og-image';
 
 // 공개 노트가 하나도 없을 때 대신 넣는 주소. 목록에 없는 slug라 404 페이지로 만들어진다.

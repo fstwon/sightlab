@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { OPEN_GRAPH_BASE } from '@/shared/config/site';
+import { OPEN_GRAPH_BASE } from '@/shared/config';
 
 // 제목·설명은 레이아웃 기본값(Sightlab)을 쓰고, 대표 주소와 링크 미리보기만 정한다
 export const metadata: Metadata = {

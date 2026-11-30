@@ -1,4 +1,4 @@
-import type { NoteSummary } from '@/shared/api/notion';
+import type { NoteSummary } from '@/shared/api';
 
 // 공개 노트를 연결 프로젝트별로 묶는다 (프로젝트 id → 노트 목록, 들어온 순서 유지).
 // 프로젝트 카드의 "N connected notes"와 상세의 Connected Notes가 같은 기준(공개 노트만)을 쓰게 한다.

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import type { ProjectSummary } from '@/shared/api/notion';
+import type { ProjectSummary } from '@/shared/api';
 
 import { formatConnectedNotes } from '../lib/format-connected-notes';
 import styles from './project-card.module.scss';

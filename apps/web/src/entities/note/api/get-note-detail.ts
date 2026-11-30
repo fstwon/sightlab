@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from 'next/cache';
 
-import { copyToAssetStorage } from '@/shared/api/asset-storage';
-import { getNoteMarkdown, type NoteDetail } from '@/shared/api/notion';
+import { copyToAssetStorage } from '@/shared/api';
+import { getNoteMarkdown, type NoteDetail } from '@/shared/api';
 
 import { replaceNoteImages } from '../lib/replace-note-images';
 import { getNoteEntries } from './get-note-entries';

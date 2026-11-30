@@ -1,4 +1,4 @@
-import type { Label } from '@/shared/api/notion';
+import type { Label } from '@/shared/api';
 
 type Tagged = { tags: readonly Label[] };
 

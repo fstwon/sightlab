@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
 
-import { getNotes } from '@/entities/note/server';
-import { getProjects } from '@/entities/project/server';
-import { getSiteUrl } from '@/shared/config/env';
+import { getNotes } from '@/entities/note/index.server';
+import { getProjects } from '@/entities/project/index.server';
+import { getSiteUrl } from '@/shared/config/index.server';
 import { buildSitemapEntries } from '@/shared/lib/build-sitemap-entries';
 
 // /sitemap.xml을 만드는 Next 특수 파일. 빌드 때 정적 파일로 만들어진다.

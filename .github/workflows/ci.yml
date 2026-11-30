@@ -48,8 +48,8 @@ jobs:
 
       # 바뀐 패키지와 그 패키지를 쓰는 패키지만 검사한다.
       # 워크플로 파일은 turbo.json globalDependencies에 있어, CI 설정이 바뀌면 전체를 검사한다.
-      - name: Lint · Typecheck · Test · Build
-        run: pnpm turbo run lint lint:css typecheck test build --affected
+      - name: Lint · FSD · Typecheck · Test · Build
+        run: pnpm turbo run lint lint:css lint:fsd typecheck test build --affected
         # 빌드 때 Notion에서 글을 가져온다 (값은 저장소 Actions secrets에 등록).
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}

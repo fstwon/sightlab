@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { NoteSummary } from '@/shared/api/notion';
+import type { NoteSummary } from '@/shared/api';
 
 import { selectRelatedNotes } from './select-related-notes';
 

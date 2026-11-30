@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import type { ProjectSummary } from '@/shared/api/notion';
+import type { ProjectSummary } from '@/shared/api';
 
 import { ProjectCard } from './project-card';
 

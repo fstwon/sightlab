@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { groupNotesByProject, NoteCard } from '@/entities/note';
-import { getNotes } from '@/entities/note/server';
-import { getProject } from '@/entities/project/server';
+import { getNotes } from '@/entities/note/index.server';
+import { getProject } from '@/entities/project/index.server';
 
 import styles from './project-detail-page.module.scss';
 import { ProjectInfo } from './project-info';

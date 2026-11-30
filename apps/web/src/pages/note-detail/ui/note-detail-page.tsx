@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 
 import { getToc, selectRelatedNotes } from '@/entities/note';
-import { getNoteDetail, getNotes, NoteBody } from '@/entities/note/server';
+import { getNoteDetail, getNotes, NoteBody } from '@/entities/note/index.server';
 
 import { NoteBreadcrumb } from './note-breadcrumb';
 import { NoteDetailHeader } from './note-detail-header';

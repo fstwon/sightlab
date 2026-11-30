@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 
-import { NAV_ITEMS } from '@/shared/config/navigation';
+import { NAV_ITEMS } from '@/shared/config';
 
 import { useMobileMenu } from '../model/use-mobile-menu';
 import styles from './mobile-menu.module.scss';

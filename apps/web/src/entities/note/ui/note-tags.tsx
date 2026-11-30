@@ -1,4 +1,4 @@
-import type { Label } from '@/shared/api/notion';
+import type { Label } from '@/shared/api';
 import { splitTags } from '@/shared/lib/split-tags';
 
 import styles from './note-tags.module.scss';

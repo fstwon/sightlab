@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from 'next/cache';
 
-import type { ProjectSummary } from '@/shared/api/notion';
+import type { ProjectSummary } from '@/shared/api';
 
 import { getProjects } from './get-projects';
 

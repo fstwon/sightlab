@@ -1,7 +1,7 @@
 import { groupNotesByProject } from '@/entities/note';
-import { getNotes } from '@/entities/note/server';
+import { getNotes } from '@/entities/note/index.server';
 import { ProjectCard } from '@/entities/project';
-import { getProjects } from '@/entities/project/server';
+import { getProjects } from '@/entities/project/index.server';
 import { SearchIcon } from '@/shared/ui/icon';
 import { PageHeader } from '@/shared/ui/page-header';
 

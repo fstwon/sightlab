@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ProjectSummary } from '@/shared/api/notion';
+import type { ProjectSummary } from '@/shared/api';
 
 import { getProjectOgContent } from './get-project-og-content';
 
