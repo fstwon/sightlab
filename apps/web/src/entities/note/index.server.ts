@@ -3,4 +3,5 @@
 // NoteBody는 shiki·react-markdown을 쓰므로 브라우저용 입구(index)에 두지 않는다.
 export { getNoteDetail, getNoteSlugs } from './api/get-note-detail';
 export { getNotes } from './api/get-notes';
+export { getNoteImageUrls } from './lib/replace-note-images';
 export { NoteBody } from './ui/note-body';

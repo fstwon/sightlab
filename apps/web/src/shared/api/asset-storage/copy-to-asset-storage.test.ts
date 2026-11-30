@@ -5,7 +5,7 @@ import { toAssetPathname } from './asset-pathname';
 
 // 서버 전용 표시와 외부 서비스(Blob)·환경 변수는 가짜로 바꾼다.
 vi.mock('server-only', () => ({}));
-vi.mock('@vercel/blob', () => ({ list: vi.fn(), put: vi.fn() }));
+vi.mock('@vercel/blob', () => ({ del: vi.fn(), list: vi.fn(), put: vi.fn() }));
 vi.mock('@/shared/config/env', () => ({ getBlobToken: vi.fn() }));
 
 const SOURCE = 'https://prod-files-secure.s3.amazonaws.com/ws/file-id/cover.png?X-Amz-Signature=x';

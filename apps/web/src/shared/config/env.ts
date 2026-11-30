@@ -42,6 +42,12 @@ export function getNotionWebhookSecret(): string | undefined {
   return process.env.NOTION_WEBHOOK_SECRET || undefined;
 }
 
+// Vercel Cron이 Authorization: Bearer 머리글로 보내는 비밀값. Vercel 환경 변수에 직접 등록한다 (16자 이상 무작위).
+// 없으면 /api/cleanup-assets가 모든 요청을 거절한다. 요청 때 읽으므로 turbo.json build.env에는 넣지 않는다.
+export function getCronSecret(): string | undefined {
+  return process.env.CRON_SECRET || undefined;
+}
+
 // 로컬 개발·빌드에서 쓰는 사이트 주소 (Vercel 밖에서는 아래 변수가 없다)
 const LOCAL_SITE_URL = 'http://localhost:3000';
 

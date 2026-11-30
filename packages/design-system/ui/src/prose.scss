@@ -190,7 +190,9 @@ $check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
     border-radius: var(--sl-radius-md);
   }
 
-  figcaption {
+  // 이미지 캡션만 (img 바로 뒤). 코드 블록 머리줄도 figcaption이라, figcaption 전체에 주면
+  // 어두운 머리줄 글자가 text-secondary로 바뀌어 대비가 기준에 못 미친다.
+  img + figcaption {
     margin-top: var(--sl-spacing-sm);
     font-size: var(--sl-text-label-size);
     line-height: var(--sl-text-body-sm-line-height);

@@ -1,10 +1,11 @@
 import 'server-only';
 
-import { list, put } from '@vercel/blob';
+import { put } from '@vercel/blob';
 
 import { getBlobToken } from '@/shared/config/env';
 
 import { type AssetFolder, toAssetPathname } from './asset-pathname';
+import { listStoredAssets } from './stored-assets';
 
 // 빌드(프로세스) 하나 동안 재사용하는 값.
 // 폴더별 "이미 올린 이름 → 주소" 목록: list는 고급 작업 한도(월 2,000)에 들어가 폴더마다 한 번만 부른다.
@@ -14,14 +15,8 @@ const copies = new Map<string, Promise<string | null>>();
 let warnedNoToken = false;
 
 async function listStored(folder: AssetFolder, token: string): Promise<Map<string, string>> {
-  const stored = new Map<string, string>();
-  let cursor: string | undefined;
-  do {
-    const page = await list({ prefix: `${folder}/`, token, ...(cursor ? { cursor } : {}) });
-    for (const blob of page.blobs) stored.set(blob.pathname, blob.url);
-    cursor = page.hasMore ? page.cursor : undefined;
-  } while (cursor);
-  return stored;
+  const assets = await listStoredAssets(folder, token);
+  return new Map(assets.map((asset) => [asset.pathname, asset.url]));
 }
 
 function getStored(folder: AssetFolder, token: string): Promise<Map<string, string>> {

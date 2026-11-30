@@ -29,14 +29,10 @@ function toFigure(url: string, caption: string): string {
   return `<figure><img src="${escapeHtml(url)}" alt="${alt}" />${figcaption}</figure>`;
 }
 
-// 본문의 이미지 주소를 resolve가 돌려준 주소(Blob)로 바꾼다.
-// Notion 이미지 주소는 1시간 뒤 만료되므로, 정적 HTML에는 만료 없는 주소만 남긴다.
-// 같은 주소는 한 번만 resolve한다.
-export async function replaceNoteImages(
-  markdown: string,
-  resolve: ResolveImageUrl,
-): Promise<string> {
-  const images = [
+type NoteImage = { text: string; sourceUrl: string; caption: string };
+
+function findNoteImages(markdown: string): NoteImage[] {
+  return [
     ...[...markdown.matchAll(IMAGE_TAG)].map((match) => ({
       text: match[0],
       // 속성값 안의 &는 &amp;로 올 수도 있어 되돌린다
@@ -49,6 +45,22 @@ export async function replaceNoteImages(
       caption: toPlainText(match[1]),
     })),
   ];
+}
+
+// 본문이 쓰는 이미지의 원본 주소 (중복 없이). 더 이상 쓰지 않는 Blob 이미지를 찾을 때
+// replaceNoteImages와 같은 규칙으로 찾아야 해서 여기에 둔다 (features/asset-cleanup).
+export function getNoteImageUrls(markdown: string): string[] {
+  return [...new Set(findNoteImages(markdown).map((image) => image.sourceUrl))];
+}
+
+// 본문의 이미지 주소를 resolve가 돌려준 주소(Blob)로 바꾼다.
+// Notion 이미지 주소는 1시간 뒤 만료되므로, 정적 HTML에는 만료 없는 주소만 남긴다.
+// 같은 주소는 한 번만 resolve한다.
+export async function replaceNoteImages(
+  markdown: string,
+  resolve: ResolveImageUrl,
+): Promise<string> {
+  const images = findNoteImages(markdown);
   if (images.length === 0) return markdown;
 
   const sourceUrls = [...new Set(images.map((image) => image.sourceUrl))];

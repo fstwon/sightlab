@@ -39,6 +39,15 @@ const SAMPLE = `
     <img src="${IMAGE}" alt="Context 상태와 소비 경계를 분리한 구조" width="720" height="360" />
     <figcaption>Figure 1. Context 상태와 소비 경계를 분리한 구조</figcaption>
   </figure>
+  <figure class="sl-code-block">
+    <figcaption class="sl-code-block__header">
+      <span>typescript</span>
+      <button type="button" class="sl-code-block__copy"><span aria-live="polite">Copy</span></button>
+    </figcaption>
+    <div class="sl-code-block__body" tabindex="0">
+      <pre class="sl-code-block__code"><code><span class="sl-code-block__line">const theme = useContext(ThemeContext);</span></code></pre>
+    </div>
+  </figure>
   <hr />
   <p>마지막 문단입니다.</p>`;
 
