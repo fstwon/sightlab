@@ -181,6 +181,9 @@ importers:
       '@commitlint/config-conventional':
         specifier: ^21.2.4
         version: 21.2.4
+      '@sightlab/lint-staged-config':
+        specifier: workspace:*
+        version: link:tooling/lint-staged-config
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -209,6 +212,9 @@ importers:
       '@sightlab/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint-config
+      '@sightlab/lint-staged-config':
+        specifier: workspace:*
+        version: link:../../tooling/lint-staged-config
       '@sightlab/typescript-config':
         specifier: workspace:*
         version: link:../../tooling/typescript-config
@@ -300,6 +306,9 @@ importers:
       '@sightlab/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint-config
+      '@sightlab/lint-staged-config':
+        specifier: workspace:*
+        version: link:../../tooling/lint-staged-config
       '@sightlab/stylelint-config':
         specifier: workspace:*
         version: link:../../tooling/stylelint-config
@@ -362,6 +371,9 @@ importers:
 
   packages/design-system/tokens:
     devDependencies:
+      '@sightlab/lint-staged-config':
+        specifier: workspace:*
+        version: link:../../../tooling/lint-staged-config
       '@sightlab/stylelint-config':
         specifier: workspace:*
         version: link:../../../tooling/stylelint-config
@@ -378,6 +390,9 @@ importers:
         specifier: workspace:*
         version: link:../tokens
     devDependencies:
+      '@sightlab/lint-staged-config':
+        specifier: workspace:*
+        version: link:../../../tooling/lint-staged-config
       '@sightlab/stylelint-config':
         specifier: workspace:*
         version: link:../../../tooling/stylelint-config
@@ -418,12 +433,17 @@ importers:
         specifier: ^8.72.2
         version: 8.72.2(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
     devDependencies:
+      '@sightlab/lint-staged-config':
+        specifier: workspace:*
+        version: link:../lint-staged-config
       eslint:
         specifier: ^9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
+
+  tooling/lint-staged-config: {}
 
   tooling/stylelint-config:
     dependencies:

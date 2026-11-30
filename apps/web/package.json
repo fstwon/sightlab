@@ -38,6 +38,7 @@
     "@feature-sliced/steiger-plugin": "0.8.2",
     "@playwright/test": "^1.65.1",
     "@sightlab/eslint-config": "workspace:*",
+    "@sightlab/lint-staged-config": "workspace:*",
     "@sightlab/stylelint-config": "workspace:*",
     "@sightlab/typescript-config": "workspace:*",
     "@sightlab/vitest-config": "workspace:*",

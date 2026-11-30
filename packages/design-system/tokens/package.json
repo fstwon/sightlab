@@ -9,6 +9,7 @@
     "lint:css": "stylelint \"src/**/*.scss\""
   },
   "devDependencies": {
+    "@sightlab/lint-staged-config": "workspace:*",
     "@sightlab/stylelint-config": "workspace:*",
     "sass": "^1.108.2",
     "stylelint": "^17.16.0"

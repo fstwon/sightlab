@@ -46,6 +46,11 @@ jobs:
       - name: Format
         run: pnpm format:check
 
+      # 패키지 경계 검사 (D0-1a ②): 패키지 밖 파일 import, 적지 않은 의존성, 태그별 의존 방향.
+      # 저장소 전체를 한 번에 보는 명령이라 turbo 작업(--affected)이 아닌 별도 단계로 둔다.
+      - name: Boundaries
+        run: pnpm lint:boundaries
+
       # 바뀐 패키지와 그 패키지를 쓰는 패키지만 검사한다.
       # 워크플로 파일은 turbo.json globalDependencies에 있어, CI 설정이 바뀌면 전체를 검사한다.
       - name: Lint · FSD · Typecheck · Test · Build
