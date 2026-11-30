@@ -8,6 +8,7 @@ Sightlab 디자인 시스템(`@sightlab/tokens`·`@sightlab/ui`·`@sightlab/icon
 ```bash
 pnpm --filter @sightlab/storybook dev     # http://localhost:6006
 pnpm turbo run build --filter @sightlab/storybook   # tokens·ui 빌드 후 storybook-static/ 생성
+pnpm turbo run test --filter @sightlab/storybook    # 스토리마다 Chromium에서 렌더 후 접근성(axe) 검사
 ```
 
 `dev`는 공용 패키지의 `dist`를 읽으므로 먼저 tokens·ui를 빌드하거나 각 패키지의 `dev`(sass watch)를 함께 실행한다.
@@ -16,7 +17,7 @@ pnpm turbo run build --filter @sightlab/storybook   # tokens·ui 빌드 후 stor
 
 ```
 .storybook/
-  main.ts        framework(html-vite), stories 경로, addons(docs, a11y)
+  main.ts        framework(html-vite), stories 경로, addons(docs, a11y, vitest)
   preview.ts     공용 CSS 불러오기(tokens → ui), 사이드바 순서, a11y
 src/
   introduction.mdx          시작 문서
@@ -69,4 +70,4 @@ PR마다 미리보기 URL이 생기고, `main` 병합 시 운영 URL이 갱신�
 ## 참고
 
 - MDX 문서 블록은 `@storybook/addon-docs`가 내부적으로 React로 그린다. React는 addon-docs의 의존성으로 설치되며, 이 앱의 코드는 React를 쓰지 않는다.
-- 접근성은 `@storybook/addon-a11y`(axe)가 스토리마다 검사한다.
+- 접근성은 `@storybook/addon-a11y`(axe)가 스토리마다 검사한다. 같은 검사를 `@storybook/addon-vitest`가 CI(`test` 작업)에서 실행해, 위반이 있으면 실패한다.
