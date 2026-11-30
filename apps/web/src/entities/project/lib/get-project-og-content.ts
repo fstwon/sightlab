@@ -1,4 +1,4 @@
-import type { ProjectSummary } from '@/shared/api/notion';
+import type { ProjectSummary } from '@/shared/api';
 import type { OgImageContent } from '@/shared/ui/og-image';
 
 // 이미지 아래 줄에 넣을 기술 스택 수 (Figma OG-03 / Project)

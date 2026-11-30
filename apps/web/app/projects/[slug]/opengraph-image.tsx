@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 
 import { getProjectOgContent } from '@/entities/project';
-import { getProject } from '@/entities/project/server';
+import { getProject } from '@/entities/project/index.server';
 import { OG_IMAGE_CONTENT_TYPE, OG_IMAGE_SIZE, renderOgImage } from '@/shared/ui/og-image';
 
 // 프로젝트 링크 미리보기 이미지 (Figma OG-03 / Project). 공개 프로젝트마다 빌드 때 만들고,

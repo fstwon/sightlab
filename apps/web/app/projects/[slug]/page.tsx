@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
-import { getProject, getProjectSlugs } from '@/entities/project/server';
+import { getProject, getProjectSlugs } from '@/entities/project/index.server';
 import { ProjectDetailPage } from '@/pages/project-detail';
-import { OPEN_GRAPH_BASE } from '@/shared/config/site';
+import { OPEN_GRAPH_BASE } from '@/shared/config';
 import { OG_IMAGE_SIZE } from '@/shared/ui/og-image';
 
 // 공개 프로젝트가 하나도 없을 때 대신 넣는 주소. 목록에 없는 slug라 404 페이지로 만들어진다.

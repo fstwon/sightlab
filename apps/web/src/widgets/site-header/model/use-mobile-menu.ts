@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react';
 
-import { BREAKPOINT_MD } from '@/shared/config/breakpoints';
+import { BREAKPOINT_MD } from '@/shared/config';
 import { useBodyScrollLock } from '@/shared/lib/use-body-scroll-lock';
 import { useEscapeKey } from '@/shared/lib/use-escape-key';
 import { useMediaQuery } from '@/shared/lib/use-media-query';

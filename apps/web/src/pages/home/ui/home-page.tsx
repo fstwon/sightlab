@@ -1,6 +1,6 @@
 import { FeaturedNoteCard, groupNotesByProject } from '@/entities/note';
-import { getNotes } from '@/entities/note/server';
-import { getProjects } from '@/entities/project/server';
+import { getNotes } from '@/entities/note/index.server';
+import { getProjects } from '@/entities/project/index.server';
 
 import { selectHomeNotes } from '../lib/select-home-notes';
 import { HomeHero } from './home-hero';

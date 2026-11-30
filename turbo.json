@@ -20,6 +20,7 @@
     "lint:css": {
       "dependsOn": ["^build"]
     },
+    "lint:fsd": {},
     "typecheck": {},
     "test": {},
     "test:e2e": {

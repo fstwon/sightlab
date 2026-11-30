@@ -1,4 +1,4 @@
-import { DEFAULT_OG_IMAGE_ALT, SITE_DESCRIPTION } from '@/shared/config/site';
+import { DEFAULT_OG_IMAGE_ALT, SITE_DESCRIPTION } from '@/shared/config';
 import { OG_IMAGE_CONTENT_TYPE, OG_IMAGE_SIZE, renderOgImage } from '@/shared/ui/og-image';
 
 // 사이트 기본 링크 미리보기 이미지 (Figma OG-01 / Default). 빌드 때 한 번 만들어 둔다.

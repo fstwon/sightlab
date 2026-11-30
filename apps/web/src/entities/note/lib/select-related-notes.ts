@@ -1,4 +1,4 @@
-import type { NoteSummary } from '@/shared/api/notion';
+import type { NoteSummary } from '@/shared/api';
 
 // 관련 노트 (F4-1): 현재 노트를 뺀 공개 노트를 아래 순서로 정렬해 앞에서 limit개를 고른다.
 // ① 같은 연재 먼저 (연재 순서가 가까운 순) ② 같은 카테고리 ③ 겹치는 태그가 많은 순 ④ 발행일이 가까운 순

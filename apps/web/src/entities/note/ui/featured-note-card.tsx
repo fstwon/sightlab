@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import type { NoteSummary } from '@/shared/api/notion';
+import type { NoteSummary } from '@/shared/api';
 import { formatDate } from '@/shared/lib/format-date';
 
 import styles from './featured-note-card.module.scss';

@@ -1,4 +1,4 @@
-import type { NoteSummary } from '@/shared/api/notion';
+import type { NoteSummary } from '@/shared/api';
 import { formatDate } from '@/shared/lib/format-date';
 import type { OgImageContent } from '@/shared/ui/og-image';
 

@@ -4,8 +4,8 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { BaseLayout } from '@/app/layouts/base-layout';
-import { getSiteUrl } from '@/shared/config/env';
-import { OPEN_GRAPH_BASE, SITE_DESCRIPTION, SITE_NAME } from '@/shared/config/site';
+import { OPEN_GRAPH_BASE, SITE_DESCRIPTION, SITE_NAME } from '@/shared/config';
+import { getSiteUrl } from '@/shared/config/index.server';
 
 export const metadata: Metadata = {
   // canonical·Open Graph에 "/notes"처럼 짧게 쓴 주소 앞에 사이트 주소를 붙여 전체 주소로 만든다

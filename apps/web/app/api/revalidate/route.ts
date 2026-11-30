@@ -1,7 +1,7 @@
 import { revalidateTag } from 'next/cache';
 
-import { readNotionWebhook } from '@/shared/api/notion';
-import { getNotionWebhookSecret } from '@/shared/config/env';
+import { readNotionWebhook } from '@/shared/api';
+import { getNotionWebhookSecret } from '@/shared/config/index.server';
 
 // Notion 웹훅을 받아 글·프로젝트 캐시를 비우는 주소 (POST /api/revalidate).
 // 서명이 맞는 이벤트면 이벤트 종류와 관계없이 notes·projects 태그를 모두 비운다.

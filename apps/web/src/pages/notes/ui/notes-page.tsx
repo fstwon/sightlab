@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 
-import { getNotes } from '@/entities/note/server';
+import { getNotes } from '@/entities/note/index.server';
 import { PageHeader } from '@/shared/ui/page-header';
 
 import { getTagOptions } from '../lib/tag-filter';

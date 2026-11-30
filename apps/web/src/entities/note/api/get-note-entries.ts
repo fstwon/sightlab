@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from 'next/cache';
 
-import { getPublishedNoteEntries, type NoteEntry } from '@/shared/api/notion';
+import { getPublishedNoteEntries, type NoteEntry } from '@/shared/api';
 
 // 공개 노트 목록 조회 결과(목록 값 + 상세 전용 값)의 캐시 층 (D0-2 ③). entities/note 안에서만 쓴다.
 // 목록(getNotes)과 상세(getNoteDetail)가 이 한 번의 조회를 함께 써서, 상세가 속성을 다시 조회하지 않는다.

@@ -1,4 +1,4 @@
-import type { NavItem } from '@/shared/config/navigation';
+import type { NavItem } from '@/shared/config';
 import { isActivePath } from '@/shared/lib/is-active-path';
 
 import { MobileMenuItem } from './mobile-menu-item';

@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 
-import { NAV_ITEMS } from '@/shared/config/navigation';
+import { NAV_ITEMS } from '@/shared/config';
 import { isActivePath } from '@/shared/lib/is-active-path';
 
 import styles from './desktop-nav.module.scss';

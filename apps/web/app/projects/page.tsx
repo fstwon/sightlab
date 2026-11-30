@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { OPEN_GRAPH_BASE } from '@/shared/config/site';
+import { OPEN_GRAPH_BASE } from '@/shared/config';
 
 export const metadata: Metadata = {
   title: 'Projects',
