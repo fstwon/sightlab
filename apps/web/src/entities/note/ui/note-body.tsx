@@ -8,6 +8,7 @@ import remarkGfm from 'remark-gfm';
 import type { ShikiTransformer } from 'shiki';
 
 import { rehypeTableWhitespace } from '../lib/rehype-table-whitespace';
+import { rehypeTaskListLabel } from '../lib/rehype-task-list-label';
 import { NoteCallout } from './note-callout';
 import { NoteCodeBlock } from './note-code-block';
 
@@ -43,6 +44,7 @@ type NoteBodyProps = {
 // 노트 본문 (F4·F8). 서버 컴포넌트라 변환은 빌드 때 한 번 일어나고, 브라우저에는 결과 HTML만 간다.
 // ① remark-gfm: 표·체크리스트 문법
 // ② rehype-raw: Notion이 섞어 보내는 HTML(<b>, <table>, <callout>)을 해석 (+ 표 안 줄바꿈 공백 제거)
+//    + 체크리스트 체크박스와 글자를 <label>로 묶음 (체크박스 이름, 접근성)
 // ③ rehype-slug: 제목 id (목차 링크)
 // ④ shiki: 코드 블록 색 (줄마다 sl-code-block__line)
 // 콜아웃·코드 블록은 공용 UI 모양으로 바꿔 그리고, 이미지는 Prose의 figure 스타일을 쓴다.
@@ -58,6 +60,7 @@ export async function NoteBody({ markdown }: NoteBodyProps) {
     rehypePlugins: [
       rehypeRaw,
       rehypeTableWhitespace,
+      rehypeTaskListLabel,
       rehypeSlug,
       [
         rehypeShiki,

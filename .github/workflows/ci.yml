@@ -51,6 +51,43 @@ jobs:
       - name: Boundaries
         run: pnpm lint:boundaries
 
+      # 브라우저가 필요한 검사는 해당 앱(또는 그 앱이 쓰는 패키지)이 바뀐 PR에서만 실행한다 (설치 시간 절약).
+      # web: E2E·접근성(Playwright), storybook: 스토리 렌더·접근성 테스트(Vitest 브라우저 모드, test 작업).
+      # turbo ls --affected는 아래 turbo 단계와 같은 기준(main과 비교)으로 바뀐 패키지를 알려 준다.
+      - name: Check affected apps
+        id: affected
+        run: |
+          affected=$(pnpm -s turbo ls --affected --output=json)
+          has() { echo "$affected" | jq -e --arg name "$1" '.packages.items[] | select(.name == $name)' > /dev/null; }
+          web=false; storybook=false
+          if has @sightlab/web; then web=true; fi
+          if has @sightlab/storybook; then storybook=true; fi
+          echo "web=$web" >> "$GITHUB_OUTPUT"
+          echo "browser=$([ "$web" = true ] || [ "$storybook" = true ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      # 브라우저 캐시 키에 Playwright 버전을 넣어, 버전을 올리면 새로 받는다 (web·storybook이 같은 버전을 쓴다).
+      - name: Playwright version
+        id: playwright
+        if: steps.affected.outputs.browser == 'true'
+        run: echo "version=$(pnpm --filter @sightlab/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browser
+        id: playwright-cache
+        if: steps.affected.outputs.browser == 'true'
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium
+
+      # 캐시가 없으면 브라우저와 시스템 라이브러리를 함께 설치하고, 있으면 시스템 라이브러리만 설치한다.
+      - name: Install Playwright browser
+        if: steps.affected.outputs.browser == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm --filter @sightlab/web exec playwright install --with-deps chromium
+
+      - name: Install Playwright system dependencies
+        if: steps.affected.outputs.browser == 'true' && steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm --filter @sightlab/web exec playwright install-deps chromium
+
       # 바뀐 패키지와 그 패키지를 쓰는 패키지만 검사한다.
       # 워크플로 파일은 turbo.json globalDependencies에 있어, CI 설정이 바뀌면 전체를 검사한다.
       - name: Lint · FSD · Typecheck · Test · Build
@@ -61,44 +98,10 @@ jobs:
           NOTION_NOTES_DATA_SOURCE_ID: ${{ secrets.NOTION_NOTES_DATA_SOURCE_ID }}
           NOTION_PROJECTS_DATA_SOURCE_ID: ${{ secrets.NOTION_PROJECTS_DATA_SOURCE_ID }}
 
-      # E2E는 web(또는 web이 쓰는 패키지)이 바뀐 PR에서만 실행한다 (브라우저 설치 시간 절약).
-      # turbo ls --affected는 위 단계와 같은 기준(main과 비교)으로 바뀐 패키지를 알려 준다.
-      - name: Check web affected
-        id: web
-        run: |
-          if pnpm -s turbo ls --affected --output=json | jq -e '.packages.items[] | select(.name == "@sightlab/web")' > /dev/null; then
-            echo "affected=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "affected=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      # 브라우저 캐시 키에 Playwright 버전을 넣어, 버전을 올리면 새로 받는다.
-      - name: Playwright version
-        id: playwright
-        if: steps.web.outputs.affected == 'true'
-        run: echo "version=$(pnpm --filter @sightlab/web exec playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browser
-        id: playwright-cache
-        if: steps.web.outputs.affected == 'true'
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium
-
-      # 캐시가 없으면 브라우저와 시스템 라이브러리를 함께 설치하고, 있으면 시스템 라이브러리만 설치한다.
-      - name: Install Playwright browser
-        if: steps.web.outputs.affected == 'true' && steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter @sightlab/web exec playwright install --with-deps chromium
-
-      - name: Install Playwright system dependencies
-        if: steps.web.outputs.affected == 'true' && steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter @sightlab/web exec playwright install-deps chromium
-
       # test:e2e는 build 다음 작업이라, 위 단계의 빌드 결과를 turbo 캐시에서 그대로 쓴다.
       # Notion 값은 빌드 캐시 키를 위 단계와 같게 맞추고, 없는 주소를 그릴 때 목록을 조회하는 데 쓴다.
       - name: E2E · Accessibility
-        if: steps.web.outputs.affected == 'true'
+        if: steps.affected.outputs.web == 'true'
         run: pnpm turbo run test:e2e --affected
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
@@ -107,7 +110,7 @@ jobs:
 
       # 실패했을 때만 보고서(스크린샷·trace 포함)를 올린다. Actions 실행 화면의 Artifacts에서 받는다.
       - name: Upload Playwright report
-        if: failure() && steps.web.outputs.affected == 'true'
+        if: failure() && steps.affected.outputs.web == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report

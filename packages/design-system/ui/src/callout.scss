@@ -101,11 +101,9 @@
     border-color: var(--sl-color-status-danger);
   }
 
+  // 제목은 기본 글자색(tip·warning과 같음). status-danger 빨강은 연한 주황 배경 위 대비가
+  // 4.08:1로 기준(4.5:1)에 못 미쳐, 빨강은 테두리·아이콘으로만 표시한다 (Figma Callout Type=Error).
   &--error &__icon {
     background-color: var(--sl-color-status-danger);
-  }
-
-  &--error &__title {
-    color: var(--sl-color-status-danger);
   }
 }
