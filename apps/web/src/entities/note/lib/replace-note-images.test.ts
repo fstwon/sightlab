@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { replaceNoteImages } from './replace-note-images';
+import { getNoteImageUrls, replaceNoteImages } from './replace-note-images';
 
 const NOTION = 'https://prod-files-secure.s3.amazonaws.com/ws/file-id/cover.png';
 const STORED = 'https://store.public.blob.vercel-storage.com/notes/abc.png';
@@ -56,5 +56,18 @@ describe('본문 이미지 주소 바꾸기', () => {
 
     await expect(replaceNoteImages(markdown, resolve)).resolves.toBe(markdown);
     expect(resolve).not.toHaveBeenCalled();
+  });
+});
+
+describe('본문 이미지 원본 주소 모으기', () => {
+  it('두 가지 이미지 문법의 주소를 중복 없이 돌려준다 (&amp;는 &로)', () => {
+    const markdown = [
+      `<image source="${NOTION}?a=1&amp;b=2" />`,
+      `![](https://example.com/b.png)`,
+      `<image source="${NOTION}?a=1&amp;b=2">캡션</image>`,
+      '줄 중간 ![x](https://example.com/c.png) 은 제외',
+    ].join('\n\n');
+
+    expect(getNoteImageUrls(markdown)).toEqual([`${NOTION}?a=1&b=2`, 'https://example.com/b.png']);
   });
 });

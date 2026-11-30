@@ -13,4 +13,10 @@ export default defineConfig([
     // 빼지 않으면 shared/lib 모듈 수(기준 15개)에 테스트 파일까지 세어진다.
     ignores: ['**/*.test.ts', '**/*.test.tsx', '**/__fixtures__/**'],
   },
+  {
+    // 이미지 정리는 Cron 주소(app/api/cleanup-assets)에서만 쓴다. app/은 검사 범위(src) 밖이라
+    // Steiger는 쓰는 곳이 없는 slice로 본다. pages는 같은 이유로 규칙이 이미 빠져 있다.
+    files: ['./src/features/asset-cleanup/**'],
+    rules: { 'fsd/insignificant-slice': 'off' },
+  },
 ]);
