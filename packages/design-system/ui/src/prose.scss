@@ -118,19 +118,21 @@ $check-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
   }
 
   // Figma Task List: 체크박스 18px · 모서리 4 · 글자와 12, 줄 사이 10. 체크된 항목 글자는 text-secondary
-  ul:has(> li > input[type='checkbox']) {
+  // 구조: <li><label><input type="checkbox"> 글자</label></li>. 글자가 체크박스의 이름이 되도록
+  // label로 묶는다 (이름 없는 체크박스는 스크린 리더가 무엇인지 읽지 못함)
+  ul:has(> li > label > input[type='checkbox']) {
     padding-left: 0;
     list-style: none;
   }
 
-  li:has(> input[type='checkbox']) {
+  li > label:has(> input[type='checkbox']) {
     display: flex;
     gap: var(--sl-spacing-sm);
     align-items: center;
     line-height: 1.75rem;
   }
 
-  li:has(> input[type='checkbox']:checked) {
+  li > label:has(> input[type='checkbox']:checked) {
     color: var(--sl-color-text-secondary);
   }
 

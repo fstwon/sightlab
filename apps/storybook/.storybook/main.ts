@@ -14,6 +14,8 @@ const config: StorybookConfig = {
       },
     },
     '@storybook/addon-a11y',
+    // 스토리를 Vitest 테스트로 실행한다 (vitest.config.ts). CI에서 접근성 위반을 잡는 경로
+    '@storybook/addon-vitest',
   ],
 };
 

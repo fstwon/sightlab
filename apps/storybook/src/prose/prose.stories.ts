@@ -24,9 +24,9 @@ const SAMPLE = `
   </ol>
   <blockquote><p>좋은 구조는 상태의 위치가 아니라 변경의 이유를 드러냅니다.</p></blockquote>
   <ul class="contains-task-list">
-    <li class="task-list-item"><input type="checkbox" checked disabled /> React 구조 설계</li>
-    <li class="task-list-item"><input type="checkbox" checked disabled /> 컴포넌트 구현</li>
-    <li class="task-list-item"><input type="checkbox" disabled /> API 연결</li>
+    <li class="task-list-item"><label><input type="checkbox" checked disabled /> React 구조 설계</label></li>
+    <li class="task-list-item"><label><input type="checkbox" checked disabled /> 컴포넌트 구현</label></li>
+    <li class="task-list-item"><label><input type="checkbox" disabled /> API 연결</label></li>
   </ul>
   <table>
     <thead><tr><th>기준</th><th>예시</th></tr></thead>
