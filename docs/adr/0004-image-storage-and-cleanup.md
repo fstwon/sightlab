@@ -1,6 +1,6 @@
 # 0004. Notion 이미지는 Vercel Blob에 복사하고, 쓰지 않는 이미지는 하루 1회 정리
 
-- 상태: 채택 (2026-11-17), 정리 작업 구현 (2026-11-30)
+- 상태: 채택 (2026-11-17), 정리 작업 구현 (2026-11-30), Schedules 이전 계획 추가 (2026-12-01)
 - 관련: 브리프 D4-5, D4-1D / [0002](0002-vercel-hobby.md), [0003](0003-notion-fetching-and-revalidation.md)
 
 ## 맥락
@@ -33,3 +33,14 @@
 - 페이지 캐시 기간과 관계없이 이미지가 깨지지 않는다.
 - 정리는 하루에 `list` 몇 번만 쓴다. Cron은 정해진 시각보다 최대 59분 늦게 실행될 수 있고 실패해도 다시 시도하지 않지만, 다음 날 다시 실행되므로 문제 없다.
 - 운영 배포에는 Vercel 환경 변수 `CRON_SECRET` 등록과 재배포가 필요하다.
+
+## 이후 계획: Cron Jobs → Schedules (2026-12-01)
+
+- Vercel이 Cron Jobs를 Legacy로 표시하고 Schedules로 옮기라고 안내한다. Schedules는 아직 베타이고 Hobby 한도가 바뀔 수 있으며, Cron Jobs 종료 날짜는 발표되지 않았다.
+- **Schedules가 정식 출시되거나 Cron Jobs 종료 날짜가 발표되면 옮긴다.** 그때까지 지금 Cron(`0 18 * * *` UTC)을 유지한다.
+- 옮길 때 바꿀 곳은 `apps/web/vercel.json` 하나다 (라우트 코드와 `CRON_SECRET`은 그대로).
+  - `crons`를 같은 변경에서 지우고 `schedules`로 옮긴다 (둘 다 두면 두 번 실행된다).
+  - 경로 대상의 기본 요청은 POST라 `"requestMethod": "GET"`을 넣는다.
+  - 서울 시각 지정은 정식 문서의 설정 키를 확인해 넣는다.
+- 옮기면 이 결정을 대체하는 새 ADR을 만들고, `apps/web/README.md`·`docs/architecture.md`의 Cron 설명을 함께 고친다.
+- 참고: https://vercel.com/docs/schedules/migrate-from-cron-jobs
