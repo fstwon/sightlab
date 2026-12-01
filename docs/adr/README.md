@@ -49,3 +49,11 @@
 | [0006](0006-design-tokens.md)                    | 디자인 토큰은 Figma 변수 이름 그대로 CSS 변수로 배포                    | 채택 (일부 변경) |
 | [0007](0007-shared-ui-css-classes.md)            | 공용 UI는 CSS 클래스 + HTML 구조 규칙(BEM)                              | 채택             |
 | [0008](0008-storybook-html-vite.md)              | Storybook은 html-vite 하나, 독립 앱                                     | 채택             |
+| [0009](0009-repository-layout.md)                | 최상위는 apps · packages · tooling, 루트는 FSD로 나누지 않음            | 채택             |
+| [0010](0010-dependency-checks.md)                | 의존 규칙 검사: 앱 안은 Steiger, 패키지 사이는 Turborepo Boundaries     | 채택             |
+| [0011](0011-data-access-layers.md)               | 콘텐츠 데이터 접근은 web 안의 세 층, 서버 컴포넌트가 직접 호출          | 채택             |
+| [0012](0012-web-fsd-and-css-modules.md)          | web은 FSD 구조, 화면 스타일은 CSS Modules                               | 채택             |
+| [0013](0013-lint-format-typescript.md)           | 린트·서식·타입 설정은 tooling 패키지로, 각 패키지가 확장                | 채택             |
+| [0014](0014-test-strategy.md)                    | 테스트: Vitest(로직·컴포넌트), Playwright(흐름), 접근성 검사            | 채택             |
+| [0015](0015-git-and-ci.md)                       | GitHub Flow, PR 검사는 워크플로 하나에서 바뀐 패키지만                  | 채택             |
+| [0016](0016-partial-prefetching-off.md)          | Partial Prefetching 끄기 (404 상태 코드 유지)                           | 채택             |
