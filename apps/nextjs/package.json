@@ -4,6 +4,7 @@
   "private": true,
   "description": "Sightlab nextjs-react-ts project lab",
   "scripts": {
+    "lint": "eslint .",
     "dev": "next dev --port 3000",
     "test": ""
   },
