@@ -212,6 +212,9 @@ importers:
       '@sightlab/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint-config
+      '@sightlab/lint-staged-config':
+        specifier: workspace:*
+        version: link:../../tooling/lint-staged-config
       '@sightlab/stylelint-config':
         specifier: workspace:*
         version: link:../../tooling/stylelint-config
