@@ -212,6 +212,15 @@ importers:
       '@sightlab/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint-config
+      '@sightlab/lint-staged-config':
+        specifier: workspace:*
+        version: link:../../tooling/lint-staged-config
+      '@sightlab/stylelint-config':
+        specifier: workspace:*
+        version: link:../../tooling/stylelint-config
+      '@sightlab/tokens':
+        specifier: workspace:*
+        version: link:../../packages/design-system/tokens
       '@sightlab/typescript-config':
         specifier: workspace:*
         version: link:../../tooling/typescript-config
@@ -227,6 +236,9 @@ importers:
       eslint:
         specifier: ^9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@10.2.2)
+      stylelint:
+        specifier: ^17.16.0
+        version: 17.16.0(supports-color@10.2.2)(typescript@6.0.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
