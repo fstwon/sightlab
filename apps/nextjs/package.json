@@ -4,6 +4,7 @@
   "private": true,
   "description": "Sightlab nextjs-react-ts project lab",
   "scripts": {
+    "lint": "eslint .",
     "dev": "next dev --port 3000",
     "test": ""
   },
@@ -14,9 +15,12 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@sightlab/eslint-config": "workspace:*",
+    "@sightlab/typescript-config": "workspace:*",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "eslint": "^9.39.5"
   }
 }
