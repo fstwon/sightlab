@@ -7,7 +7,7 @@
     "dev": "next dev --port 3001",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc",
-    "lint:css": "stylelint \"src/**/*.{css,scss}\""
+    "lint:css": "stylelint \"src/**/*.{css,scss}\" --aei"
   },
   "type": "module",
   "dependencies": {
